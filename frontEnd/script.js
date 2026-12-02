@@ -1,6 +1,5 @@
 
-const firstNameEl = document.getElementById('firstName')
-const lastNameEl = document.getElementById('lastName')
+const fullNameEl = document.getElementById('userName')
 const userEmailEl = document.getElementById('email')
 const userPasswordEl = document.getElementById('password')
 const signUpBtnEl = document.getElementById('signUpBtn')

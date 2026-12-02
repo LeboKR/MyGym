@@ -4,6 +4,10 @@ const PORT = 7080;
 
 const server = http.createServer((req,res) =>{
 
+    if(req.url.startsWith(`/api`))
+    {
+        console.log(`API base url hit from ${req.url}`)
+    }
 
 })
 

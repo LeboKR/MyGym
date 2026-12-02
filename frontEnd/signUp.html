@@ -3,11 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./output.css">
     <title>Join Spartan Gym</title>
 </head>
-<body>
+<body class = "min-h-screen bg-[url('./images/signUp.avif')] bg-cover bg-no-repeat font-semibold" >
 
+    <div class = "flex h-1/2 w-8/10">
+        <div class = "w-1/2 bg-[#F58A07]">
+             <h2>New Member?<br>Let's create a new account</h2>
+        </div>
+
+        <form id = 'signUpForm' class = 'rounded p-8  font-bold flex flex-col m-auto w-5/10 mt-50 bg-[#EEF0F2]/40'>
+            
+            <input class = 'w-5/10 rounded-2xl text-black/50 bg-[#EEF0F2] p-4 mt-4 mb-10' type = 'text' id = 'userName' placeholder = 'Enter name'>
+            <label for = 'email'>Enter email: </label>
+            <input type = 'text' id = 'email' placeholder = 'radebebafana@gmail.com'>
+            <label for = 'password'>Password: </label>
+            <input type = 'password' id = 'password' placeholder = '*******'>
+
+
+        </form>
+    </div>
     <script src="script.js" type="module"></script>
 </body>
 </html>

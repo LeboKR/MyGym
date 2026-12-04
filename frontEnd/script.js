@@ -34,12 +34,15 @@ signUpBtnEl.addEventListener('click', async event =>{
     const fullName = fullNameEl.value
     const userEmail = userEmailEl.value
     const userPassword = userPasswordEl.value
-    if(!/@gmail.com/.test(userEmail))
+    const regEx = new RegExp('[@.]')
+
+    if(/@{1}/.test(userEmail) && !regEx.test(userEmail) && !/\s/.test(userEmail))
     {
         fillInAlertEl.textContent = "Please insert a valid email address"
         fillInAlertEl.classList.remove('hidden')
         return;
     }
+
     if(fullName.trim() && userEmail.trim() && userPassword.trim())
     {
         localStorage.clear()

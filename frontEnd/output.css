@@ -8,13 +8,13 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-red-600: oklch(57.7% 0.245 27.325);
     --color-amber-100: oklch(96.2% 0.059 95.617);
     --color-amber-500: oklch(76.9% 0.188 70.08);
     --color-slate-300: oklch(86.9% 0.022 252.894);
     --color-black: #000;
     --color-white: #fff;
     --spacing: 0.25rem;
-    --container-4xl: 56rem;
     --text-sm: 0.875rem;
     --text-sm--line-height: calc(1.25 / 0.875);
     --text-xl: 1.25rem;
@@ -205,12 +205,6 @@
   .m-2 {
     margin: calc(var(--spacing) * 2);
   }
-  .m-4 {
-    margin: calc(var(--spacing) * 4);
-  }
-  .m-8 {
-    margin: calc(var(--spacing) * 8);
-  }
   .m-9 {
     margin: calc(var(--spacing) * 9);
   }
@@ -225,9 +219,6 @@
   }
   .my-auto {
     margin-block: auto;
-  }
-  .mt-0 {
-    margin-top: 0px;
   }
   .mt-4 {
     margin-top: calc(var(--spacing) * 4);
@@ -250,20 +241,8 @@
   .mt-30 {
     margin-top: calc(var(--spacing) * 30);
   }
-  .mt-50 {
-    margin-top: calc(var(--spacing) * 50);
-  }
-  .mt-89 {
-    margin-top: calc(var(--spacing) * 89);
-  }
-  .mr-8 {
-    margin-right: calc(var(--spacing) * 8);
-  }
   .mr-20 {
     margin-right: calc(var(--spacing) * 20);
-  }
-  .mr-50 {
-    margin-right: calc(var(--spacing) * 50);
   }
   .mb-4 {
     margin-bottom: calc(var(--spacing) * 4);
@@ -274,9 +253,6 @@
   .mb-10 {
     margin-bottom: calc(var(--spacing) * 10);
   }
-  .ml-5 {
-    margin-left: calc(var(--spacing) * 5);
-  }
   .ml-8 {
     margin-left: calc(var(--spacing) * 8);
   }
@@ -285,9 +261,6 @@
   }
   .ml-30 {
     margin-left: calc(var(--spacing) * 30);
-  }
-  .ml-50 {
-    margin-left: calc(var(--spacing) * 50);
   }
   .ml-55 {
     margin-left: calc(var(--spacing) * 55);
@@ -310,20 +283,11 @@
   .h-1\/2 {
     height: calc(1 / 2 * 100%);
   }
-  .h-3 {
-    height: calc(var(--spacing) * 3);
-  }
-  .h-5 {
-    height: calc(var(--spacing) * 5);
-  }
   .h-15 {
     height: calc(var(--spacing) * 15);
   }
   .h-40 {
     height: calc(var(--spacing) * 40);
-  }
-  .h-50 {
-    height: calc(var(--spacing) * 50);
   }
   .h-100 {
     height: calc(var(--spacing) * 100);
@@ -372,18 +336,6 @@
   }
   .w-3\/10 {
     width: calc(3 / 10 * 100%);
-  }
-  .w-4 {
-    width: calc(var(--spacing) * 4);
-  }
-  .w-4\/10 {
-    width: calc(4 / 10 * 100%);
-  }
-  .w-5 {
-    width: calc(var(--spacing) * 5);
-  }
-  .w-5\/10 {
-    width: calc(5 / 10 * 100%);
   }
   .w-6 {
     width: calc(var(--spacing) * 6);
@@ -472,17 +424,6 @@
   .rounded-3xl {
     border-radius: var(--radius-3xl);
   }
-  .rounded-xl {
-    border-radius: var(--radius-xl);
-  }
-  .rounded-l-3xl {
-    border-top-left-radius: var(--radius-3xl);
-    border-bottom-left-radius: var(--radius-3xl);
-  }
-  .rounded-r-3xl {
-    border-top-right-radius: var(--radius-3xl);
-    border-bottom-right-radius: var(--radius-3xl);
-  }
   .rounded-r-4xl {
     border-top-right-radius: var(--radius-4xl);
     border-bottom-right-radius: var(--radius-4xl);
@@ -491,21 +432,9 @@
     border-style: var(--tw-border-style);
     border-width: 1px;
   }
-  .border-10 {
-    border-style: var(--tw-border-style);
-    border-width: 10px;
-  }
   .border-b {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1px;
-  }
-  .border-b-1 {
-    border-bottom-style: var(--tw-border-style);
-    border-bottom-width: 1px;
-  }
-  .border-b-2 {
-    border-bottom-style: var(--tw-border-style);
-    border-bottom-width: 2px;
   }
   .border-amber-100 {
     border-color: var(--color-amber-100);
@@ -519,14 +448,8 @@
   .bg-\[\#EEF0F2\] {
     background-color: #EEF0F2;
   }
-  .bg-\[\#EEF0F2\]\/40 {
-    background-color: color-mix(in oklab, #EEF0F2 40%, transparent);
-  }
   .bg-\[\#EEF0F2\]\/50 {
     background-color: color-mix(in oklab, #EEF0F2 50%, transparent);
-  }
-  .bg-\[\#EEF0F2\]\/60 {
-    background-color: color-mix(in oklab, #EEF0F2 60%, transparent);
   }
   .bg-\[\#EEF0F2\]\/70 {
     background-color: color-mix(in oklab, #EEF0F2 70%, transparent);
@@ -597,20 +520,11 @@
   .py-4 {
     padding-block: calc(var(--spacing) * 4);
   }
-  .py-8 {
-    padding-block: calc(var(--spacing) * 8);
-  }
   .pt-20 {
     padding-top: calc(var(--spacing) * 20);
   }
   .pt-70 {
     padding-top: calc(var(--spacing) * 70);
-  }
-  .pb-0 {
-    padding-bottom: 0px;
-  }
-  .pb-0\.5 {
-    padding-bottom: calc(var(--spacing) * 0.5);
   }
   .pb-2 {
     padding-bottom: calc(var(--spacing) * 2);
@@ -629,9 +543,6 @@
   }
   .text-right {
     text-align: right;
-  }
-  .align-baseline {
-    vertical-align: baseline;
   }
   .align-middle {
     vertical-align: middle;
@@ -660,21 +571,9 @@
     font-size: var(--text-xl);
     line-height: var(--tw-leading, var(--text-xl--line-height));
   }
-  .leading-6 {
-    --tw-leading: calc(var(--spacing) * 6);
-    line-height: calc(var(--spacing) * 6);
-  }
-  .leading-10 {
-    --tw-leading: calc(var(--spacing) * 10);
-    line-height: calc(var(--spacing) * 10);
-  }
   .leading-15 {
     --tw-leading: calc(var(--spacing) * 15);
     line-height: calc(var(--spacing) * 15);
-  }
-  .leading-20 {
-    --tw-leading: calc(var(--spacing) * 20);
-    line-height: calc(var(--spacing) * 20);
   }
   .font-bold {
     --tw-font-weight: var(--font-weight-bold);
@@ -700,23 +599,14 @@
   .text-black {
     color: var(--color-black);
   }
-  .text-black\/50 {
-    color: color-mix(in srgb, #000 50%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--color-black) 50%, transparent);
-    }
-  }
-  .text-black\/70 {
-    color: color-mix(in srgb, #000 70%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--color-black) 70%, transparent);
-    }
-  }
   .text-black\/80 {
     color: color-mix(in srgb, #000 80%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-black) 80%, transparent);
     }
+  }
+  .text-red-600 {
+    color: var(--color-red-600);
   }
   .text-white {
     color: var(--color-white);
@@ -729,9 +619,6 @@
     outline-width: 1px;
   }
   @media (hover: hover) {
-    .hover\:bg-\[\#F58A07\]:hover {
-      background-color: #F58A07;
-    }
     .hover\:bg-amber-500:hover {
       background-color: var(--color-amber-500);
     }
@@ -747,9 +634,6 @@
     }
     .hover\:text-black:hover {
       color: var(--color-black);
-    }
-    .hover\:text-white:hover {
-      color: var(--color-white);
     }
   }
   @media (width >= 40rem) {

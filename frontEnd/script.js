@@ -1,29 +1,64 @@
 
+
+
 const fullNameEl = document.getElementById('userName')
 const userEmailEl = document.getElementById('email')
 const userPasswordEl = document.getElementById('password')
 const signUpBtnEl = document.getElementById('signUpBtn')
+const fillInAlertEl = document.getElementById('fillInAlertMessage')
+
+async function sendPayloadToServer(payload)
+{
+    try{
+         const response = await fetch(
+            `http://localhost:7080/api`,
+             {method: "POST",
+            headers:{
+                        'Content-Type': 'application/json'
+                    },
+            body: JSON.stringify(payload)
+            }
+        )
+
+    return response;
+    }
+    catch(err)
+    {
+        throw new Error("Error sending payload to server /Error?/: " + err)
+    }
+}
 
 if(signUpBtnEl){
-signUpBtnEl.addEventListener('click', event =>{
+signUpBtnEl.addEventListener('click', async event =>{
     event.preventDefault() 
-    const firstName = firstNameEl.value
-    const lastName = lastNameEl.value
+    const fullName = fullNameEl.value
     const userEmail = userEmailEl.value
     const userPassword = userPasswordEl.value
-
-    if(firstName.trim() && lastName.trim() && userEmail.trim() && userPassword.trim())
+    if(!/@gmail.com/.test(userEmail))
     {
-        console.log('New Account successfully created.')
-        localStorage.setItem('firstName', firstName)
-        localStorage.setItem('lastName', lastName)
-        localStorage.setItem('userEmail', userEmail)
-        localStorage.setItem('userPassword', userPassword)
-        
-    } else {
-        console.log('Please enter all fields.')
+        fillInAlertEl.textContent = "Please insert a valid email address"
+        fillInAlertEl.classList.remove('hidden')
+        return;
     }
-})
+    if(fullName.trim() && userEmail.trim() && userPassword.trim())
+    {
+        localStorage.clear()
+        console.log('New Account successfully created.')
+
+        const payload = {name: fullName, email: userEmail, password: userPassword}
+        console.log(payload)
+        const response = await sendPayloadToServer(payload)
+        
+        if (response.status === 200)
+            console.log('Successfully sent the payload to the server')
+        else
+            console.log('Failed to send payload to server')
+
+    } else {
+        fillInAlertEl.classList.remove('hidden')
+    }
+}
+)
 }
 
 function openSideBar(){
@@ -36,5 +71,6 @@ function closeSideBar(){
             const sideBar = document.querySelector('.sideBar');
             sideBar.classList.add('hidden');
         }
+
 
         

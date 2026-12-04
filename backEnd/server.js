@@ -4,9 +4,11 @@ const PORT = 7080;
 
 const server = http.createServer((req,res) =>{
 
-    if(req.url.startsWith(`/api`))
+    if(req.url.startsWith(`/api`) && req.method === 'POST')
     {
-        console.log(`API base url hit from ${req.url}`)
+        console.log(`POST method request sent from URL: ${req.url}`);
+        res.statusCode = 200;
+
     }
 
 })

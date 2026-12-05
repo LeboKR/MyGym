@@ -8,6 +8,7 @@ const server = http.createServer((req,res) =>{
     {
         console.log(`POST method request sent from URL: ${req.url}`);
         res.statusCode = 200;
+        /*Handle the incoming data from the request body*/
 
     }
 

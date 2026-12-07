@@ -6,6 +6,9 @@ const userEmailEl = document.getElementById('email')
 const userPasswordEl = document.getElementById('password')
 const signUpBtnEl = document.getElementById('signUpBtn')
 const fillInAlertEl = document.getElementById('fillInAlertMessage')
+const presentYearEl = document.querySelector('#presentYear')
+
+
 
 async function sendPayloadToServer(payload)
 {
@@ -76,4 +79,4 @@ function closeSideBar(){
         }
 
 
-        
+presentYearEl.textContent = new Date().getFullYear()

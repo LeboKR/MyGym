@@ -23,3 +23,6 @@ The solution is a software system that is a full stack web application aimed at 
 
 ## Find the UI design here:
 - [text](https://www.figma.com/design/xSk6y98TWnhSBIRIt883BI/Untitled?node-id=0-1&p=f&t=VYwkGpGuoNUtQOuS-0)
+
+# Visit the site here
+- [text](https://mygym.leborachomanyane.workers.dev/)

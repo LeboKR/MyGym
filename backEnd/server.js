@@ -1,4 +1,6 @@
 import http from 'node:http'
+import {sendResponse} from './utils.js'
+
 
 const PORT = 8080;
 
@@ -7,10 +9,7 @@ const server = http.createServer((req,res) =>{
     if(req.url.startsWith(`/api`) && req.method === 'POST')
     {
         console.log(`POST method request sent from URL: ${req.url}`);
-        res.setHeader('Access-Control-Allow-Origin', '*')
-        res.setHeader('Access-Control-Allow-Methods', 'POST')
-        res.statusCode = 200;
-        res.end('Content-Type', 'application/json')
+        sendResponse(res, 200, 'Account successfully created')
         /*Handle the incoming data from the request body*/
 
     }

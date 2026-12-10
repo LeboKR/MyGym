@@ -1,4 +1,4 @@
-import { sendNewUserToServer } from "./utils"
+import { sendNewUserToServer } from "./utils.js"
 
 const fullNameEl = document.getElementById('userName')
 const userEmailEl = document.getElementById('email')
@@ -78,6 +78,3 @@ function closeSideBar(){
             const sideBar = document.querySelector('.sideBar');
             sideBar.classList.add('hidden');
         }
-
-
-presentYearEl.textContent = new Date().getFullYear()

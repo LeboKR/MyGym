@@ -2,7 +2,7 @@ export async function sendNewUserToServer(payload)
 {
     try{
          const response = await fetch(
-            `http://localhost:7080/api`,
+            `http://localhost:8080/api`,
              {method: "POST",
             headers:{
                         'Content-Type': 'application/json'
@@ -18,3 +18,4 @@ export async function sendNewUserToServer(payload)
         throw new Error("Error sending payload to server /Error?/: " + err)
     }
 }
+

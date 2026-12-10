@@ -9,44 +9,38 @@ const presentYearEl = document.querySelector('#presentYear')
 const logInBtnEl = document.getElementById('logInBtn')
 const regEx = new RegExp('[@.]')
 
+if(signUpBtnEl)
+{
+    signUpBtnEl.addEventListener
+    ('click', async event =>
+        {
+            event.preventDefault() 
+            const fullName = fullNameEl.value
+            const userEmail = userEmailEl.value
+            const userPassword = userPasswordEl.value
 
 
+            if(/@{1}/.test(userEmail) && !regEx.test(userEmail) && !/\s/.test(userEmail))
+            {
+                fillInAlertEl.textContent = "Please insert a valid email address"
+                fillInAlertEl.classList.remove('hidden')
+                return;
+            }
 
+            if(fullName.trim() && userEmail.trim() && userPassword.trim())
+            {
 
-if(signUpBtnEl){
-signUpBtnEl.addEventListener('click', async event =>{
-    event.preventDefault() 
-    const fullName = fullNameEl.value
-    const userEmail = userEmailEl.value
-    const userPassword = userPasswordEl.value
+                const NewUser = {name: fullName, email: userEmail, password: userPassword}
+                const response = await sendNewUserToServer(NewUser)
+                response.status === 200 ? console.log('Successfully sent payload to server') : console.log('Failed to send payload')
 
-
-    if(/@{1}/.test(userEmail) && !regEx.test(userEmail) && !/\s/.test(userEmail))
-    {
-        fillInAlertEl.textContent = "Please insert a valid email address"
-        fillInAlertEl.classList.remove('hidden')
-        return;
-    }
-
-    if(fullName.trim() && userEmail.trim() && userPassword.trim())
-    {
-        localStorage.clear()
-        console.log('New Account successfully created.')
-
-        const NewUser = {name: fullName, email: userEmail, password: userPassword}
-        console.log(NewUser)
-        const response = await sendNewUserToServer(NewUser)
-        
-        if (response.status === 200)
-            console.log('Successfully sent the NewUser to the server')
-        else
-            console.log('Failed to send NewUser to server')
-
-    } else {
-        fillInAlertEl.classList.remove('hidden')
-    }
-}
-)
+            } 
+            else
+            {
+                fillInAlertEl.classList.remove('hidden')
+            }
+        }
+    )
 }
 
 if(logInBtnEl)

@@ -1,31 +1,42 @@
 import http from 'node:http'
-import {sendResponse} from './utils.js'
+import {sendResponse, setCorsHeaders, handleNewData} from './utils.js'
 
 
 const PORT = 8080;
 
 const server = http.createServer(async (req,res) =>{
+    setCorsHeaders(res)
 
-    if(req.url.startsWith(`/api`) && req.method === 'POST')
+    if(req.url.startsWith(`/api`) && req.method === 'OPTIONS')
     {
-        console.log(`POST method request sent from URL: ${req.url}`);
+        res.statusCode = 204
+        res.end()
+    }
+    else if(req.url.startsWith(`/api`) && req.method === 'POST')
+    {
+    
+    
+
+        sendResponse(res, 200, 'Payload received successfully')
+
         let requestBody = ''
+
         for await (const chunk of req)
         {
             requestBody += chunk
         }
-        console.log(JSON.parse(requestBody))
-        sendResponse(res, 200, 'Account successfully created')
-        /*Handle the incoming data from the request body*/
+
+        const requestData = JSON.parse(requestBody)
+
+        handleNewData(requestData)
+        
+
 
     }
     else
     {
-        res.statusCode = 404
-        res.setHeader('Content-Type', 'application/json')
-        res.end(JSON.stringify({error: `Error: ${res.statusCode}, what you are looking for is not found`}))
+        sendResponse(res, 404, 'Not Found')
     }
-
 })
 
 server.listen(PORT, () => {

@@ -3,7 +3,7 @@ export async function sendNewUserToServer(payload)
     try{
          const response = await fetch(
             `http://localhost:8080/api`,
-             {method: "POST",
+             {method: 'POST',
             headers:{
                         'Content-Type': 'application/json'
                     },

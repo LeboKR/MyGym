@@ -1,9 +1,25 @@
+import fs from 'node:fs/promises'
+import path from 'node:path'
+
+export function setCorsHeaders(res)
+{
+    res.setHeader('Access-Control-Allow-Origin', 'http://127.0.0.1:5500')
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS, GET')
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+}
+
 export function sendResponse(res, code, content)
 {
+    setCorsHeaders(res)
     res.setHeader('Content-Type', 'application/json')
     res.statusCode = code
-    res.setHeader('Access-Control-Allow-Origin', '*')
-    res.setHeader('Access-Control-Allow-Methods', '*')
-    res.setHeader('Access-Control-Allow-Headers', '*')
-    res.end(JSON.stringify(content))
+    const payload = {message: content}
+    res.end(JSON.stringify(payload))
+}
+
+export async function handleNewData(newData){
+    const dataToBeWritten = JSON.stringify(newData)
+    const filePath = path.join(import.meta.dirname, 'userData.json')
+    console.log(`${dataToBeWritten} will be appended to file path: ${filePath}`)
+    fs.appendFile(filePath, dataToBeWritten, 'utf8')
 }

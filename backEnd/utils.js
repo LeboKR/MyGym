@@ -18,9 +18,7 @@ export function sendResponse(res, code, content)
 }
 
 export async function handleNewData(newData){
-    const dataToBeWritten = JSON.stringify(newData)
     const filePath = path.join(import.meta.dirname, 'userData.json')
-    console.log(`${dataToBeWritten} will be appended to file path: ${filePath}`)
     const data = await fs.readFile(filePath, 'utf8')
     const existingData = JSON.parse(data)
     existingData.push(newData)

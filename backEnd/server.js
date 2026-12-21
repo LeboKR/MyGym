@@ -7,6 +7,13 @@ const PORT = 8080;
 const server = http.createServer(async (req,res) =>{
     setCorsHeaders(res)
 
+    if(req.url === '/' && req.method === 'GET')
+    {
+        res.statusCode = 200
+        res.setHeader('Content-Type', 'application/json')
+        res.end(filePath)
+    }
+
     if(req.url.startsWith(`/api`) && req.method === 'OPTIONS')
     {
         res.statusCode = 204

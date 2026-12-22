@@ -1,0 +1,21 @@
+{
+  "name": "mygym",
+  "version": "1.0.0",
+  "description": "In the fitness world, gyms are where most exercising happens. Bodybuilders, athletes, crossfitters and even beginners have to sign in/ sign up at the reception before accessing the gym. It is then the responsibilty of the gym to keep records of everything that happens from signing in and out to maintaning equipment and keeping track of membership records.",
+  "homepage": "https://github.com/LeboKR/MyGym#readme",
+  "bugs": {
+    "url": "https://github.com/LeboKR/MyGym/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LeboKR/MyGym.git"
+  },
+  "license": "MIT",
+  "author": "Lebza",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "ship": "git add . && git commit -m \"update\" && git push -u origin main"
+  }
+}
